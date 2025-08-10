@@ -1,0 +1,68 @@
+﻿@model IEnumerable<PortfolioBlogShowcase.Models.Project>
+@{
+    ViewBag.Title = "Projects";
+}
+
+<section class="hero">
+    <div class="profile-card reveal">
+        <div class="profile-header">
+            <img src="~/Content/images/profile-avatar.png" class="avatar" />
+            <div class="meta">
+                <div class="title">Md Nahid Hossain</div>
+                <div class="muted small">Student • CSE • AUST</div>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+            <div class="stat">⭐ 32 Repos</div>
+            <div class="stat">📁 @Model.Count() Projects</div>
+            <div class="stat">📝 8 Posts</div>
+            <div class="stat">📬 Contact</div>
+        </div>
+
+        <p class="muted small" style="margin-top:12px;">
+            A clean portfolio and blog showcase built with ASP.NET MVC. Projects are stored as files/code — no database used.
+        </p>
+    </div>
+
+    <aside class="profile-card reveal">
+        <div class="muted small">Highlights</div>
+        <h3 class="typewriter" data-text="Full-stack • MERN • Laravel • Flutter • ASP.NET">Full-stack • MERN • Laravel • Flutter • ASP.NET</h3>
+        <div style="margin-top:14px;">
+            <a href="@Url.Action("Index","Blog")" class="btn">Read my blog</a>
+            <a href="@Url.Action("Index","Contact")" class="btn btn-ghost" style="margin-left:8px;">Contact me</a>
+        </div>
+    </aside>
+</section>
+
+<section>
+    <h2 class="reveal">Project Gallery</h2>
+    <div class="grid" style="margin-top:14px;">
+        @foreach (var p in Model)
+        {
+            <div class="repo-card reveal">
+                <div class="repo-meta">
+                    <div>
+                        <div class="repo-title">@p.Title</div>
+                        <div class="muted small">@p.ShortDescription</div>
+                    </div>
+                    <div class="small muted">@p.Year</div>
+                </div>
+
+                <div class="repo-desc">@p.Description</div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                    <div class="repo-tags">
+                        @foreach (var t in (p.Tags ?? new List<string>()))
+                        {
+                            <span class="tag">@t</span>
+                        }
+                    </div>
+                    <div>
+                        <a href="@p.DemoUrl" class="btn" style="margin-left:8px;" target="_blank">Demo</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

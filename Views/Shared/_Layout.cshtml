@@ -1,0 +1,117 @@
+﻿@{
+    Layout = null;
+    var title = ViewBag.Title ?? "Portfolio & Blog";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/Site.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+</head>
+<html>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="@Url.Action("Index","Home")" class="brand">
+                <img src="~/Content/images/profile-avatar.png" alt="avatar" class="avatar" />
+                <div class="brand-text">
+                    <div class="name">Md Nahid Hossain</div>
+                    <div class="muted small">Portfolio & Blog Showcase</div>
+                </div>
+            </a>
+
+            <nav class="navlinks" aria-label="Main navigation">
+                <a href="@Url.Action("Index","Home")">Projects</a>
+                <a href="@Url.Action("Index","Blog")">Blog</a>
+                <a href="@Url.Action("Index","Contact")">Contact</a>
+                <button id="themeToggle" class="btn-icon" aria-label="Toggle theme" title="Toggle theme"><i class="fa fa-moon"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-container">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>© @DateTime.Now.Year — Md Nahid Hossain</div>
+            <div class="muted">Built with ASP.NET MVC • Session storage (no DB)</div>
+        </div>
+    </footer>
+
+    <script>
+        // theme toggle with persistence and OS preference fallback
+        (function () {
+            const htmlEl = document.documentElement;
+            const btn = document.getElementById('themeToggle');
+            const stored = localStorage.getItem('site-theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initial = stored || (prefersDark ? 'dark' : 'light');
+
+            function applyTheme(t) {
+                if (t === 'light') {
+                    htmlEl.classList.remove('theme-dark');
+                    htmlEl.classList.add('theme-light');
+                    btn.innerHTML = '<i class="fa fa-sun"></i>';
+                } else {
+                    htmlEl.classList.remove('theme-light');
+                    htmlEl.classList.add('theme-dark');
+                    btn.innerHTML = '<i class="fa fa-moon"></i>';
+                }
+                localStorage.setItem('site-theme', t);
+            }
+
+            applyTheme(initial);
+
+            btn.addEventListener('click', function () {
+                const next = htmlEl.classList.contains('theme-dark') ? 'light' : 'dark';
+                applyTheme(next);
+            });
+        })();
+    </script>
+
+    <script>
+        // reveal-on-scroll + small typewriter. Adds .reveal-visible to elements with .reveal.
+        document.addEventListener('DOMContentLoaded', function () {
+            // reveal
+            const nodes = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('reveal-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                nodes.forEach(n => obs.observe(n));
+            } else {
+                // fallback: just show everything
+                nodes.forEach(n => n.classList.add('reveal-visible'));
+            }
+
+            // typewriter (optional) — elements with class .typewriter and data-text
+            const tw = document.querySelector('.typewriter');
+            if (tw) {
+                const text = tw.dataset.text || tw.textContent || '';
+                tw.textContent = '';
+                let i = 0;
+                (function type() {
+                    if (i <= text.length) {
+                        tw.textContent = text.slice(0, i++);
+                        setTimeout(type, 24 + Math.random() * 50);
+                    }
+                })();
+            }
+        });
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,51 @@
+﻿@model PortfolioBlogShowcase.Models.BlogPost
+@{
+    ViewBag.Title = Model.Title;
+    var comments = ViewBag.Comments as List<PortfolioBlogShowcase.Models.Comment> ?? new List<PortfolioBlogShowcase.Models.Comment>();
+    var success = ViewBag.CommentSuccess as string;
+    var error = ViewBag.CommentError as string;
+}
+
+<article class="reveal">
+    <h1>@Model.Title</h1>
+    <div class="muted small">Published on @Model.PublishedOn.ToString("dd MMM yyyy")</div>
+    <hr />
+    <div style="white-space:pre-wrap; margin-top:12px;">@Html.Raw(Model.Content)</div>
+</article>
+
+<section style="margin-top:24px;">
+    <h3>Comments (@comments.Count)</h3>
+
+    @if (!string.IsNullOrEmpty(success))
+    {
+        <div class="alert alert-success">@success</div>
+    }
+    @if (!string.IsNullOrEmpty(error))
+    {
+        <div class="alert alert-error">@error</div>
+    }
+
+    <div>
+        @foreach (var c in comments)
+        {
+            <div class="comment">
+                <div class="meta"><strong>@c.Name</strong> <span class="muted">• @c.PostedOn.ToString("dd MMM yyyy HH:mm")</span></div>
+                <div>@c.Body</div>
+            </div>
+        }
+    </div>
+
+    <div style="margin-top:16px;">
+        @using (Html.BeginForm("AddComment", "Blog", new { id = Model.Id }, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <label>Name</label>
+            <input name="Name" class="input" required />
+            <label>Comment</label>
+            <textarea name="Body" class="input" rows="4" required></textarea>
+            <div class="form-actions">
+                <button class="btn" type="submit">Post Comment</button>
+            </div>
+        }
+    </div>
+</section>

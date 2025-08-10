@@ -1,0 +1,48 @@
+﻿@model PortfolioBlogShowcase.Models.ContactMessage
+@{
+    ViewBag.Title = "Contact";
+}
+
+<section class="profile-card reveal">
+    <h2>Contact Me</h2>
+    <div class="muted small">Send a message — stored in session (demo)</div>
+
+    @if (!string.IsNullOrEmpty(ViewBag.Success as string))
+    {
+        <div class="alert alert-success" style="margin-top:12px;">@ViewBag.Success</div>
+    }
+
+    @using (Html.BeginForm("Index", "Contact", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <div style="margin-top:12px;">
+            <label>@Html.LabelFor(m => m.Name)</label>
+            @Html.TextBoxFor(m => m.Name, new { @class = "input", placeholder = "Your name", required = "required" })
+            @Html.ValidationMessageFor(m => m.Name, "", new { @style = "color:var(--danger);" })
+        </div>
+
+        <div style="margin-top:10px;">
+            <label>@Html.LabelFor(m => m.Email)</label>
+            @Html.TextBoxFor(m => m.Email, new { @class = "input", placeholder = "you@example.com", required = "required", type = "email" })
+            @Html.ValidationMessageFor(m => m.Email, "", new { @style = "color:var(--danger);" })
+        </div>
+
+        <div style="margin-top:10px;">
+            <label>@Html.LabelFor(m => m.Message)</label>
+            @Html.TextAreaFor(m => m.Message, new { @class = "input", rows = 5, placeholder = "Your message...", required = "required" })
+            @Html.ValidationMessageFor(m => m.Message, "", new { @style = "color:var(--danger);" })
+        </div>
+
+        <div class="form-actions" style="margin-top:14px;">
+            <button class="btn" type="submit">Send Message</button>
+            <a href="@Url.Action("Index","Home")" class="btn-ghost" style="margin-left:10px;">Back to projects</a>
+        </div>
+    }
+</section>
+
+@section scripts {
+    <script>// basic small client-side enhancement: show HTML5 validation bubbles if unsupported
+        (function(){
+            // No heavy libs — rely on HTML5 required and type=email.
+        })();</script>
+}

@@ -1,0 +1,26 @@
+﻿@model IEnumerable<PortfolioBlogShowcase.Models.BlogPost>
+@{
+    ViewBag.Title = "Blog";
+}
+<h2 class="reveal">Blog</h2>
+
+<div style="margin-top:12px; display:grid; gap:12px;">
+    @foreach (var post in Model)
+    {
+        <div class="blog-card reveal">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div style="max-width:78%;">
+                    <a href="@Url.Action("Details","Blog", new { id = post.Id })" style="text-decoration:none; color:inherit;">
+                        <div class="repo-title">@post.Title</div>
+                    </a>
+                    <div class="muted small" style="margin-top:6px;">@post.Excerpt</div>
+                </div>
+                <div class="muted small">@post.PublishedOn.ToString("dd MMM yyyy")</div>
+            </div>
+
+            <div style="margin-top:12px;">
+                <a href="@Url.Action("Details","Blog", new { id = post.Id })" class="btn">Read</a>
+            </div>
+        </div>
+    }
+</div>
